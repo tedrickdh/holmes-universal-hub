@@ -54,6 +54,7 @@
       <li><a href="/web/">Web Solutions</a></li>
       <li><a href="/readypic/">ReadyPic</a></li>
       <li><a href="/stories/">Stories</a></li>
+      <li><a href="/edtech/">EdTech</a></li>
       <li><a href="#about">About</a></li>
     </ul></nav>
   </div>
@@ -194,6 +195,7 @@
         <ul>
           <li><a href="/publishing/">Books &amp; Publishing</a></li>
           <li><a href="/studio/">Holmes Publishing Studio</a></li>
+          <li><a href="/edtech/">AI &amp; EdTech Integration</a></li>
           <li><a href="/readypic/">ReadyPic</a></li>
           <li><a href="/web/">Holmes Web Solutions</a></li>
           <li><a href="/stories/">Stories &amp; Shorts</a></li>
@@ -214,6 +216,41 @@
     </div>
   </div>
 </footer>
+
+<div class="hus-popup-overlay" id="husFrameworkPopup" role="dialog" aria-modal="true" aria-labelledby="husPopupTitle" hidden>
+  <div class="hus-popup">
+    <button class="hus-popup-close" id="husPopupClose" aria-label="Close">&times;</button>
+    <h2 id="husPopupTitle">Free for School &amp; District Leaders</h2>
+    <p><strong>The Holmes Educational Technology &amp; AI Integration Framework</strong> — score your campus in 6 domains and leave with a 90-day roadmap.</p>
+    <ul>
+      <li>6-domain self-assessment (score out of 24)</li>
+      <li>90-day roadmap: Audit, Pilot, Measure</li>
+      <li>5 failure patterns — and the fix for each</li>
+    </ul>
+    <a class="hus-cta" href="https://payhip.com/b/EDQI1">Get the Free Framework</a>
+    <div class="hus-note">By Tedrick Holmes, M.Ed. &middot; Holmes Universal Solutions LLC &middot; No spam — just the framework.</div>
+  </div>
+</div>
+<script>
+(function(){
+  var KEY='husFrameworkPopupSeen', DAYS=30;
+  var el=document.getElementById('husFrameworkPopup');
+  if(!el) return;
+  function seen(){ try{ var t=+localStorage.getItem(KEY)||0; return Date.now()-t < DAYS*864e5; }catch(e){ return false; } }
+  function mark(){ try{ localStorage.setItem(KEY, Date.now()); }catch(e){} }
+  function show(){ if(seen()) return; el.hidden=false; el.classList.add('open'); }
+  function hide(){ el.classList.remove('open'); el.hidden=true; mark(); }
+  document.getElementById('husPopupClose').addEventListener('click', hide);
+  el.addEventListener('click', function(e){ if(e.target===el) hide(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && el.classList.contains('open')) hide(); });
+  if(seen()) return;
+  var timer=setTimeout(show, 12000);
+  window.addEventListener('scroll', function onScroll(){
+    var h=document.documentElement;
+    if(h.scrollHeight-h.clientHeight > 0 && h.scrollTop/(h.scrollHeight-h.clientHeight) >= 0.5){ clearTimeout(timer); show(); window.removeEventListener('scroll', onScroll); }
+  }, {passive:true});
+})();
+</script>
 
 </body>
 </html>

@@ -115,3 +115,15 @@ footer li{margin-bottom:8px}
 footer a{color:#9aa7b4;text-decoration:none}
 footer a:hover{color:#fff}
 footer .fine{border-top:1px solid #2a333e;margin-top:30px;padding-top:18px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+
+/* Framework popup (homepage + /edtech/) */
+.hus-popup-overlay{position:fixed;inset:0;background:rgba(10,18,32,.62);display:none;align-items:center;justify-content:center;z-index:9999;padding:16px}
+.hus-popup-overlay.open{display:flex}
+.hus-popup{background:#14181d;color:#f5f6f8;max-width:520px;width:100%;border-radius:14px;border-top:6px solid #2456e6;padding:28px;position:relative;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.hus-popup h2{margin:0 28px 8px 0;font-size:1.5rem;line-height:1.2;color:#fff}
+.hus-popup p{margin:0 0 14px;font-size:.98rem;line-height:1.55;color:#d5dbe3}
+.hus-popup ul{margin:0 0 18px;padding-left:18px;font-size:.94rem;line-height:1.6;color:#d5dbe3}
+.hus-popup .hus-cta{display:block;text-align:center;background:#2456e6;color:#fff;font-weight:700;text-decoration:none;padding:13px 18px;border-radius:9px;font-size:1rem}
+.hus-popup .hus-cta:hover{background:#1b44b8}
+.hus-popup .hus-note{margin-top:10px;text-align:center;font-size:.78rem;color:#9aa7b4}
+.hus-popup-close{position:absolute;top:10px;right:12px;background:transparent;border:0;color:#f5f6f8;font-size:26px;line-height:1;cursor:pointer;padding:6px}
