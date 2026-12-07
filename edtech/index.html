@@ -224,10 +224,12 @@
   el.addEventListener('click', function(e){ if(e.target===el) hide(); });
   document.addEventListener('keydown', function(e){ if(e.key==='Escape' && el.classList.contains('open')) hide(); });
   if(seen()) return;
-  var timer=setTimeout(show, 12000);
+  var timer=setTimeout(show, 5000);
   window.addEventListener('scroll', function onScroll(){
     var h=document.documentElement;
-    if(h.scrollHeight-h.clientHeight > 0 && h.scrollTop/(h.scrollHeight-h.clientHeight) >= 0.5){ clearTimeout(timer); show(); window.removeEventListener('scroll', onScroll); }
+    var max=h.scrollHeight-h.clientHeight;
+    var frac=max>0 ? h.scrollTop/max : 0;
+    if(frac >= 0.35 || h.scrollTop >= 800){ clearTimeout(timer); show(); window.removeEventListener('scroll', onScroll); }
   }, {passive:true});
 })();
 </script>
